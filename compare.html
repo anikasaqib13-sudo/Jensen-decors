@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brand Compare | Jensen Decor</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --teal:#2a3d40;   /* teal sapphire */
+      --brown:#5a4636;  /* brown */
+      --accent:#f2c792; /* light accent */
+      --muted:#7a6b63;
+      --card-radius:12px;
+    }
+
+    body{
+      font-family: "Segoe UI", system-ui, -apple-system, "Poppins", "Helvetica Neue", Arial;
+      background:#f9f7f3;
+      color:#222;
+      margin:0;
+    }
+
+    /* header */
+    header.site-header{
+      background:var(--teal);
+      color:#fff;
+      padding:18px 0;
+      text-align:center;
+    }
+    header.site-header h1{ margin:0; font-size:1.9rem; letter-spacing:1px; }
+    header.site-header p{ margin:4px 0 0; opacity:.9; }
+
+    /* nav */
+    nav.site-nav{
+      background:var(--brown);
+    }
+    nav.site-nav .nav-link{ color:#fff; }
+    nav.site-nav .nav-link:hover{ color:var(--accent); }
+
+    /* hero-like title */
+    .compare-hero{
+      background: linear-gradient(90deg, rgba(42,61,64,0.95), rgba(90,70,54,0.95));
+      color:white;
+      padding:36px 0;
+      text-align:center;
+    }
+    .compare-hero h2{ margin:0; font-weight:700; }
+    .compare-hero p{ margin:6px 0 0; opacity:0.95; }
+
+    /* controls */
+    .controls {
+      margin-top: 22px;
+      margin-bottom: 14px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .brand-select, .subcategory-select { min-width:220px; }
+
+    /* product list */
+    .product-list { padding:30px 0; }
+    .product-card {
+      border-radius:var(--card-radius);
+      background:#fff;
+      border:1px solid #e6e0d9;
+      overflow:hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.09); }
+    .product-card .img-wrap img{ width:100%; height:200px; object-fit:cover; display:block; }
+    .product-card .card-body{ padding:16px; }
+    .brand-badge { background:var(--teal); color:white; padding:6px 10px; border-radius:999px; font-size:.8rem; }
+    .feature-list{ font-size:.95rem; color:var(--muted); padding-left:0; list-style:none; margin:6px 0 0; }
+    .feature-list li{ padding:8px 0; border-bottom:1px dashed #eee; }
+
+    /* compare area */
+    .compare-area { padding:30px 0 60px; background:transparent; }
+    .compare-box { background:#fff; border-radius:12px; padding:18px; border:1px solid #ece8e3; box-shadow: 0 8px 22px rgba(0,0,0,0.04); }
+    .compare-title { color:var(--brown); font-weight:700; margin-bottom:12px; }
+    .small-note { font-size:.9rem; color:var(--muted); margin-bottom:10px; }
+
+    /* footer (use your provided footer structure & style) */
+    footer{
+      background:var(--brown);
+      color:white;
+      padding:36px 0 18px;
+      margin-top:36px;
+    }
+    footer h5{ color:var(--accent); }
+    footer a { color:#fff; text-decoration:none; }
+    footer a:hover{ color:var(--accent); }
+    .social-icons a{ color:white; margin-right:10px; font-size:18px; }
+    .footer-bottom{ border-top:1px solid rgba(255,255,255,0.08); margin-top:22px; padding-top:12px; text-align:center; font-size:.94rem; }
+
+    /* responsive tweaks */
+    @media (max-width:991px){
+      .product-card .img-wrap img{ height:160px; }
+    }
+    @media (max-width:575px){
+      .controls{ flex-direction:column; gap:10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-header">
+    <h1>Jensen Wall Décor</h1>
+    <p>Compare by Brand — choose a brand, pick products and compare features</p>
+  </header>
+
+  <!-- nav -->
+  <nav class="site-nav">
+    <div class="container">
+      <ul class="nav py-2">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Metal wall art</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Wall papers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Photo frame art</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Mirror art</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Wall shelves</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Wall mounted animals</a></li>
+        <li class="nav-item ms-auto"><a class="nav-link" href="compare-brands.html"><i class="fa fa-check"></i> Brand Compare</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section class="compare-hero">
+    <div class="container">
+      <h2>Brand Comparison</h2>
+      <p>Pick a brand to view its product range — add items to compare their features side-by-side.</p>
+    </div>
+  </section>
+
+  <!-- controls -->
+  <section class="container">
+    <div class="controls">
+      <div class="brand-select">
+        <label class="form-label small-note">Choose Brand</label>
+        <select id="brandSelect" class="form-select">
+          <option value="">-- Select Brand --</option>
+          <option value="gloster">Gloster</option>
+          <option value="crystal">Crystal Deco</option>
+          <option value="eleganza">Eleganza</option>
+          <option value="urbancraft">Urban Craft</option>
+        </select>
+      </div>
+
+      <div class="subcategory-select">
+        <label class="form-label small-note">Filter Category (optional)</label>
+        <select id="categoryFilter" class="form-select">
+          <option value="">All Categories</option>
+          <option value="metal">Metal wall art</option>
+          <option value="wallpaper">Wall papers</option>
+          <option value="frame">Photo frame art</option>
+          <option value="mirror">Mirror art</option>
+          <option value="shelf">Wall shelves</option>
+          <option value="animal">Wall mounted animals</option>
+        </select>
+      </div>
+
+      <div class="actions d-flex align-items-end" style="gap:8px;">
+        <button id="clearBtn" class="btn btn-outline-secondary">Clear</button>
+        <button id="compareBtn" class="btn btn-teal" style="background:var(--teal); color:#fff; border:0;">Compare Selected</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- product list -->
+  <section class="product-list container">
+    <div id="productsRow" class="row g-4">
+      <!-- JS will inject product cards here -->
+    </div>
+  </section>
+
+  <!-- comparison area -->
+  <section class="compare-area container">
+    <div id="compareArea" class="row">
+      <!-- JS will render comparison cards here -->
+    </div>
+  </section>
+
+  <!-- footer (your provided footer content) -->
+  <footer>
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5>About Jensen Decor</h5>
+          <p>Your trusted interior design and decoration experts based in Karachi. Bringing elegance and creativity to your spaces.</p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Product</a></li>
+            <li><a href="compare-brands.html">Compare</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Follow Us</h5>
+          <div class="social-icons">
+            <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Jensen Decor | Made by Aniqa, Hadi, Ahmed & Bilal | All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- script -->
+  <script>
+    // -------- Sample product data grouped by brand ----------
+    // Each product includes: id, title, category, image, brief, features array, docx (path placeholder)
+    const data = {
+      gloster: [
+        { id: 'g-metal-01', title:'Gloster - Modern Metal Panel', category:'metal',
+          img:'https://i.ibb.co/5n9VK3f/metal-wall-art.jpg',
+          brief:'Contemporary metal wall panel in brown/teal tones.',
+          features: ['Material: Stainless Steel', 'Finish: Matte Brown & Teal', 'Size: 24×36 in', 'Mounting: Keyhole mount', 'Warranty: 5 years'],
+          docx:'docs/gloster-modern-metal-panel.docx'
+        },
+        { id: 'g-frame-01', title:'Gloster - Vintage Frame Set', category:'frame',
+          img:'https://i.ibb.co/tCXKKzD/frameart.jpg',
+          brief:'Classic wooden frames in a set of 3.',
+          features: ['Material: Solid Wood', 'Finish: Distressed Brown', 'Size: 8×10 / 5×7', 'Includes: Wall hooks', 'Warranty: 2 years'],
+          docx:'docs/gloster-vintage-frame-set.docx'
+        }
+      ],
+      crystal: [
+        { id: 'c-mirror-01', title:'Crystal - Luxe Mirror', category:'mirror',
+          img:'https://i.ibb.co/PMg7LVy/mirror-art.jpg',
+          brief:'Decorative mirror with teal sapphire edging.',
+          features: ['Material: Tempered Glass', 'Frame: Teal Sapphire Accent', 'Size: 30×30 in', 'Edge: Beveled', 'Warranty: 3 years'],
+          docx:'docs/crystal-luxe-mirror.docx'
+        },
+        { id: 'c-animal-01', title:'Crystal - Decorative Deer Head', category:'animal',
+          img:'https://i.ibb.co/6X9h1wq/animal-mount.jpg',
+          brief:'Stylized wall-mounted deer head, resin finish.',
+          features: ['Material: Resin Composite', 'Finish: Gloss White', 'Size: 20×18 in', 'Mounting: Included screws', 'Warranty: 1 year'],
+          docx:'docs/crystal-deer-head.docx'
+        }
+      ],
+      eleganza: [
+        { id: 'e-wallpaper-01', title:'Eleganza - Textured Wallpaper', category:'wallpaper',
+          img:'https://i.ibb.co/YL1VLhF/wallpaper.jpg',
+          brief:'Full-wall textured vinyl wallpaper for living rooms.',
+          features: ['Material: Vinyl', 'Pattern: Subtle Geometric', 'Coverage: 10m roll', 'Durability: Moisture resistant', 'Warranty: 3 years'],
+          docx:'docs/eleganza-textured-wallpaper.docx'
+        },
+        { id: 'e-shelf-01', title:'Eleganza - Floating Shelf', category:'shelf',
+          img:'https://i.ibb.co/gv6z2h3/wall-shelf.jpg',
+          brief:'Minimal oak floating shelf set.',
+          features: ['Material: Oak Wood', 'Finish: Brown Matt', 'Load: Up to 15kg', 'Size: 18×24 in', 'Warranty: 4 years'],
+          docx:'docs/eleganza-floating-shelf.docx'
+        }
+      ],
+      urbancraft: [
+        { id: 'u-metal-01', title:'UrbanCraft - Rustic Metal Art', category:'metal',
+          img:'https://i.ibb.co/DrN7MMX/wallart1.jpg',
+          brief:'Rustic metal art with vintage finish.',
+          features: ['Material: Mild Steel', 'Finish: Antique Brown', 'Size: 22×34 in', 'Mounting: Bracket included', 'Warranty: 2 years'],
+          docx:'docs/urbancraft-rustic-metal.docx'
+        },
+        { id: 'u-frame-01', title:'UrbanCraft - Collage Frame', category:'frame',
+          img:'https://i.ibb.co/tCXKKzD/frameart.jpg',
+          brief:'Multiple frame collage for family photos.',
+          features: ['Material: Mixed Wood', 'Finish: Natural', 'Size: 40×20 in', 'Includes: Glass fronts', 'Warranty: 2 years'],
+          docx:'docs/urbancraft-collage-frame.docx'
+        }
+      ]
+    };
+
+    // DOM refs
+    const brandSelect = document.getElementById('brandSelect');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const productsRow = document.getElementById('productsRow');
+    const compareBtn = document.getElementById('compareBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const compareArea = document.getElementById('compareArea');
+
+    // state
+    let currentProducts = []; // products displayed for selected brand & filter
+    let toCompare = []; // selected product objects for comparison (max 3)
+
+    // helper: create product card node
+    function makeProductCard(prod){
+      const col = document.createElement('div');
+      col.className = 'col-md-4';
+
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      card.innerHTML = `
+        <div class="img-wrap"><img src="${prod.img}" alt="${escapeHtml(prod.title)}"></div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div><span class="brand-badge">${escapeHtml(prod.title.split(' - ')[0])}</span></div>
+            <div><input type="checkbox" class="form-check-input compare-checkbox" data-id="${prod.id}"></div>
+          </div>
+          <div style="height:8px"></div>
+          <h5 style="margin:0 0 6px 0">${escapeHtml(prod.title)}</h5>
+          <p style="margin:0 0 8px 0; color:var(--muted)">${escapeHtml(prod.brief)}</p>
+          <ul class="feature-list">
+            ${prod.features.slice(0,4).map(f=>`<li>${escapeHtml(f)}</li>`).join('')}
+          </ul>
+          <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+            <a class="btn btn-sm btn-outline-secondary" href="${prod.docx}" target="_blank" rel="noopener">View Details (DOCX)</a>
+            <button class="btn btn-sm btn-teal" style="background:var(--teal); color:#fff;" data-id="${prod.id}">Add</button>
+          </div>
+        </div>
+      `;
+
+      // add button event
+      card.querySelector('button[data-id]').addEventListener('click', (e)=>{
+        toggleCompareById(prod.id);
+        syncCheckboxes();
+      });
+
+      // checkbox event
+      card.querySelector('.compare-checkbox').addEventListener('change', (e)=>{
+        if (e.target.checked) addToCompare(prod.id); else removeFromCompare(prod.id);
+      });
+
+      col.appendChild(card);
+      return col;
+    }
+
+    // render productsRow for given brand & category
+    function renderProducts(brandKey, category=''){
+      productsRow.innerHTML = '';
+      compareArea.innerHTML = '';
+      toCompare = [];
+      syncCheckboxes();
+
+      if (!brandKey || !data[brandKey] || data[brandKey].length===0){
+        productsRow.innerHTML = '<div class="col-12 text-center py-4 text-muted">Select a brand to view its products.</div>';
+        return;
+      }
+
+      currentProducts = data[brandKey].filter(p => category ? p.category === category : true);
+      if (currentProducts.length === 0){
+        productsRow.innerHTML = '<div class="col-12 text-center py-4 text-muted">No products match this category for the selected brand.</div>';
+        return;
+      }
+
+      currentProducts.forEach(prod => {
+        productsRow.appendChild(makeProductCard(prod));
+      });
+    }
+
+    // toggle add/remove by id
+    function toggleCompareById(id){
+      const prod = findProductById(id);
+      if (!prod) return;
+      const idx = toCompare.findIndex(p=>p.id===id);
+      if (idx === -1){
+        addToCompare(id);
+      } else {
+        removeFromCompare(id);
+      }
+    }
+
+    function addToCompare(id){
+      if (toCompare.find(p=>p.id===id)) return;
+      if (toCompare.length >= 3){
+        alert('You can compare up to 3 products only.');
+        return;
+      }
+      const prod = findProductById(id);
+      if (prod) {
+        toCompare.push(prod);
+        updateCompareArea();
+      }
+    }
+
+    function removeFromCompare(id){
+      toCompare = toCompare.filter(p=>p.id!==id);
+      updateCompareArea();
+    }
+
+    function findProductById(id){
+      const all = [].concat(...Object.values(data));
+      return all.find(p => p.id === id);
+    }
+
+    // update compare area visually
+    function updateCompareArea(){
+      compareArea.innerHTML = '';
+      if (toCompare.length === 0) return;
+      // top row: summary
+      const container = document.createElement('div');
+      container.className = 'col-12';
+
+      const title = document.createElement('div');
+      title.className = 'compare-box';
+      title.innerHTML = `<div class="compare-title">Comparing ${toCompare.length} product(s)</div>
+        <div class="small-note">Only features are shown here (no prices). Click "View Details (DOCX)" for full spec files.</div>`;
+      container.appendChild(title);
+      compareArea.appendChild(container);
+
+      // render product columns
+      const row = document.createElement('div');
+      row.className = 'row g-3 mt-3';
+
+      toCompare.forEach(prod=>{
+        const col = document.createElement('div');
+        // layout: for 1 product use 12, for 2 use 6 each, for 3 use 4 each
+        col.className = toCompare.length === 1 ? 'col-12' : (toCompare.length === 2 ? 'col-md-6' : 'col-md-4');
+
+        const box = document.createElement('div');
+        box.className = 'compare-box';
+
+        // build features alignment in vertical list
+        box.innerHTML = `
+          <div style="text-align:center">
+            <img src="${prod.img}" alt="${escapeHtml(prod.title)}" style="width:100%; height:180px; object-fit:cover; border-radius:8px;">
+            <h5 style="margin-top:10px; color:var(--brown)">${escapeHtml(prod.title)}</h5>
+            <p style="margin:6px 0 12px;color:var(--muted)">${escapeHtml(prod.brief)}</p>
+          </div>
+          <div>
+            <strong>Key Features:</strong>
+            <ul style="margin-top:8px; padding-left:18px;">
+              ${prod.features.map(f=>`<li>${escapeHtml(f)}</li>`).join('')}
+            </ul>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
+            <a class="btn btn-outline-secondary btn-sm" href="${prod.docx}" target="_blank" rel="noopener">View Details (DOCX)</a>
+            <button class="btn btn-sm" style="background:var(--teal); color:#fff" data-remove="${prod.id}">Remove</button>
+          </div>
+        `;
+
+        // attach remove handler
+        box.querySelector('button[data-remove]').addEventListener('click', (e)=>{
+          removeFromCompare(prod.id);
+          syncCheckboxes();
+        });
+
+        col.appendChild(box);
+        row.appendChild(col);
+      });
+
+      compareArea.appendChild(row);
+      // scroll into view
+      row.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+
+    // helper: sync checkboxes and Add buttons to `toCompare` state
+    function syncCheckboxes(){
+      // update all checkboxes on product list
+      document.querySelectorAll('.compare-checkbox').forEach(cb=>{
+        const id = cb.dataset.id;
+        cb.checked = !!toCompare.find(p=>p.id===id);
+      });
+    }
+
+    // clear
+    clearBtn.addEventListener('click', ()=>{
+      brandSelect.value = '';
+      categoryFilter.value = '';
+      productsRow.innerHTML = '';
+      compareArea.innerHTML = '';
+      toCompare = [];
+    });
+
+    // compare button (also triggers same as updateCompareArea)
+    compareBtn.addEventListener('click', ()=>{
+      if (toCompare.length < 2) {
+        alert('Select at least 2 products to compare (maximum 3).');
+        return;
+      }
+      updateCompareArea();
+    });
+
+    // when brand or category changes
+    brandSelect.addEventListener('change', ()=>{
+      const b = brandSelect.value;
+      const cat = categoryFilter.value;
+      renderProducts(b, cat);
+    });
+    categoryFilter.addEventListener('change', ()=>{
+      const b = brandSelect.value;
+      renderProducts(b, categoryFilter.value);
+    });
+
+    // load: show hint
+    document.addEventListener('DOMContentLoaded', ()=>{
+      productsRow.innerHTML = '<div class="col-12 text-center py-4 text-muted">Select a brand to view its products here.</div>';
+    });
+
+    // small helper to escape HTML in injected strings
+    function escapeHtml(str){
+      if (!str && str !== 0) return '';
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#039;");
+    }
+  </script>
+
+  <!-- bootstrap bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Floating Wall Shelves - Jensen Decor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f8f6f3; color: #333; }
+    header { background-color: #4c7b7b; color: #fff; text-align: center; padding: 25px 0; }
+    header h1 { font-weight: 600; }
+    .product-detail { padding: 60px 0; }
+    .main-img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .thumbs img { width: 80px; height: 80px; object-fit: cover; margin: 10px; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+    .thumbs img:hover { transform: scale(1.1); border: 2px solid #4c7b7b; }
+    .product-title { color: #2e282a; font-weight: 600; }
+    .brand-name { color: #4c7b7b; font-weight: 500; margin-bottom: 10px; }
+    .price { font-size: 28px; color: #4c7b7b; font-weight: 700; margin-top: 10px; }
+    .old-price { text-decoration: line-through; color: #999; margin-left: 10px; font-size: 16px; }
+    .desc { margin-top: 15px; font-size: 16px; line-height: 1.7; }
+    .btn-cart, .btn-buy { border: none; padding: 12px 28px; font-size: 16px; border-radius: 30px; transition: 0.3s; margin-right: 10px; }
+    .btn-cart { background-color: #006d77; color: #fff; }
+    .btn-cart:hover { background-color: #080808; }
+    .btn-buy { background-color: #080808; color: #fff; }
+    .btn-buy:hover { background-color: #006d77; }
+    .info-box { background-color: #eee8e1; border-radius: 10px; padding: 20px; margin-top: 20px; }
+    .product-description { background-color: #eee8e1; border-left: 5px solid #006d77; border-radius: 10px; padding: 30px; margin-top: 50px; }
+    .footer-bottom { text-align: center; border-top: 1px solid #77624f; margin-top: 30px; padding-top: 10px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Jensen Decor Product Details</h1>
+  </header>
+
+  <section class="product-detail">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- Images -->
+        <div class="col-md-6 text-center">
+          <img id="mainImg" src="https://i.pinimg.com/1200x/a4/d9/99/a4d9993269f47eb6502a30161fe4d332.jpg" class="main-img" alt="Modu Space Shelf">
+          <div class="thumbs d-flex justify-content-center">
+            <img src="https://i.pinimg.com/1200x/a4/d9/99/a4d9993269f47eb6502a30161fe4d332.jpg" onclick="changeImage(this.src)">
+            <img src="https://i.pinimg.com/736x/c0/0e/13/c00e13ad682646570f0f2f0188a10514.jpg" onclick="changeImage(this.src)">
+            <img src="https://i.pinimg.com/736x/7c/27/11/7c27115e6aae034b33a21ba586721b6f.jpg" onclick="changeImage(this.src)">
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-md-6">
+          <h2 class="product-title">Modern Floating Wall Shelves</h2>
+          <p class="brand-name">Brand: Modu Space</p>
+          <div class="rating mb-2">⭐⭐⭐⭐☆ <span>(4.5 / 5)</span></div>
+          <div class="price">PKR 6,900 <span class="old-price">PKR 8,200</span></div>
+
+          <p class="desc">
+            Modu Space shelves are modular and stylish, perfect for modern interiors. Easily customizable and versatile.
+          </p>
+
+          <button class="btn-cart"><i class="fa fa-cart-plus me-2"></i>Add to Cart</button>
+          <button class="btn-buy"><i class="fa fa-bag-shopping me-2"></i>Buy Now</button>
+
+          <div class="info-box">
+            <p><strong>Category:</strong> Wall Shelves</p>
+            <p><strong>Material:</strong> Engineered Wood & Metal</p>
+            <p><strong>Dimensions:</strong> 25 x 8 x 6 inches</p>
+            <p><strong>Finish:</strong> Walnut + Matte Black Supports</p>
+            <p><strong>Installation:</strong> Wall Mount Kit Included</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-description">
+        <h3>Product Description</h3>
+        <p>
+          Modu Space’s **Modern Floating Wall Shelves** are modular, functional, and designed to complement modern living spaces.
+        </p>
+        <p>
+          Ideal for books, decorative items, and small plants, these shelves offer flexibility, durability, and a clean aesthetic for any wall.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 Jensen Decor | Made by Aniqa, Hadi, Ahmed & Bilal | All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function changeImage(src) { document.getElementById("mainImg").src = src; }
+  </script>
+
+</body>
+</html>

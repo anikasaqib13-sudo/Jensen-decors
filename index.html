@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jensen | Wall Decorative Products</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background-color:  #008080; /* Teal Sapphire */
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      background-color: #5a4636; /* Brown */
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      display: block;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      background-color: #3e3126;
+    }
+
+    /* Hero Slider */
+    .hero {
+      position: relative;
+      height: 70vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hero-content h2 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-size: 1.2em;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+   .category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 30px;
+}
+
+.category {
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.category a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.category img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.category:hover img {
+  transform: scale(1.05);
+}
+
+.category h3 {
+  padding: 15px;
+  background-color: #10535e;
+  color: #080808;
+  font-weight: bold;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+
+     .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .brand-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 25px 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .brand-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  .brand-card img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 8px;
+  }
+
+  .brand-card h3 {
+    color: #5a4636;
+    font-weight: 600;
+    font-size: 1.1em;
+  }
+
+  @media (max-width: 768px) {
+    .brand-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+  }
+    /* Footer Styling */
+    footer {
+      background-color: #5a4636;
+      color: white;
+      padding: 40px 20px 10px;
+      margin-top: 60px;
+    }
+
+    footer h5 {
+      color: #f2c792;
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #ddd;
+      font-size: 0.95em;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #f2c792;
+    }
+
+    .social-icons a {
+      color: white;
+      margin-right: 12px;
+      font-size: 1.4em;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f2c792;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #77624f;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 0.9em;
+    }
+
+    @media (min-width: 768px) {
+      .row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .col-md-4 {
+        flex: 1;
+        margin: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jenso decor | Products</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: beige;
+      color: black;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0f4c81; 
+      color: white;
+      padding: 15px 30px;
+    }
+
+    .brand {
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .top-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .top-nav a:hover {
+      color: #a67b5b; 
+    }
+
+    .bottom-nav {
+      background-color: #008080; 
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+      position: relative;
+    }
+
+    .bottom-nav > ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .bottom-nav > ul > li {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .bottom-nav a:hover {
+      color: #a67b5b; 
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      background-color: white;
+      border: 1px solid #ddd;
+      display: none;
+      flex-direction: column;
+      min-width: 180px;
+      border-radius: 5px;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .dropdown-menu li a {
+      padding: 10px 15px;
+      display: block;
+      color: black;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #a67b5b; 
+      color: white;
+    }
+
+    .bottom-nav li:hover .dropdown-menu {
+      display: flex;
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .top-nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .bottom-nav > ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .dropdown-menu {
+        position: static;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div class="brand">jenson decor</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="product.html">Product</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html">Login / Sign Up</a></li>
+    </ul>
+  </div>
+
+  <div class="bottom-nav">
+    <ul>
+      <li>
+        <a href="#">Wall Papers ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="product18.html">DecoCraft</a></li>
+          <li><a href="product21.html">WallStyle</a></li>
+          <li><a href="product20.html">Elite Walls</a></li>
+          <li><a href="product19.html">DreamTexture</a></li>
+          <li><a href="product22.html">UrbanWalls</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">Photo Frames ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="product13.html">FrameArt</a></li>
+          <li><a href="product14.html">PicStyle</a></li>
+          <li><a href="product15.html">Golden Frame</a></li>
+          <li><a href="product16.html">Classic Capture</a></li>
+          <li><a href="product17.html">Vision Frames</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">Wall Shelves ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="product26.html">ShelfLine</a></li>
+          <li><a href="product24.html">DesignCraft</a></li>
+          <li><a href="product27.html">WoodNova</a></li>
+          <li><a href="product23.html">ArtisanWall</a></li>
+          <li><a href="product25.html">ModuSpace</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">Mirrors ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="product8.html">Reflecto</a></li>
+          <li><a href="product9.html">ShineArt</a></li>
+          <li><a href="product10.html">LuxMirror</a></li>
+          <li><a href="product11.html">GlamEdge</a></li>
+          <li><a href="product12.html">Glassify</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="">Metal Wall ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="product1.html">TimeCraft</a></li>
+          <li><a href="product1.html">TickTock</a></li>
+          <li><a href="product2.html">WallTime</a></li>
+          <li><a href="product3.html">HourMark</a></li>
+          <li><a href="product4.html">ModernTime</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">Mounted Animals ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="product28.html">GlowArt</a></li>
+          <li><a href="product29.html">LumiCraft</a></li>
+          <li><a href="product30.html">BrightEdge</a></li>
+          <li><a href="product31.html">Lightify</a></li>
+          <li><a href="">AuraGlow</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+
+    document.querySelectorAll('.bottom-nav > ul > li > a').forEach(link => {
+      link.addEventListener('click', e => {
+        const menu = link.nextElementSibling;
+        if (menu && menu.classList.contains('dropdown-menu')) {
+          e.preventDefault();
+          menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+      });
+    });
+  </script>
+
+  <!-- Hero Section with Slider -->
+  <section class="hero">
+    <div class="slides">
+      <div class="slide active" style="background-image: url('https://i.pinimg.com/1200x/34/fa/0f/34fa0f7eed92c238dfca45b3a1faeead.jpg');"></div>
+      <div class="slide" style="background-image: url('https://media.istockphoto.com/id/1181459279/photo/picture-frame-library-and-plants-in-living-room.jpg?s=612x612&w=0&k=20&c=1X6oFParSpuumX630GD3L2oK5bvbn8MP5C7Qx5yj7fw=');"></div>
+      <div class="slide" style="background-image: url('https://media.istockphoto.com/id/962387860/photo/sitting-corner-with-table.webp?a=1&b=1&s=612x612&w=0&k=20&c=TT0jMQ3LmtknxWXHxgYzJTepNsKMA741Ae81NmhS5q4=');"></div>
+        <div class="slide" style="background-image: url('https://i.pinimg.com/1200x/f9/2a/d5/f92ad5f4e853eab4b25799b795e5ae65.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2>Welcome to Jensen</h2>
+      <p>Explore our wide collection of wall decorative products for every space</p>
+    </div>
+  </section>
+
+  <!-- Product Categories -->
+ <section>
+  <h2 style="text-align:center; color:#2a3d40;">Our Popular Categories</h2>
+  <div class="category-grid">
+
+    <div class="category">
+      <a href="product.html">
+        <img src="https://media.istockphoto.com/id/1446453147/photo/wabi-sabi-interior-design-on-arch-wall-background-wall-mockup-concept-3d-render.jpg?s=612x612&w=0&k=20&c=nkbNBlbXtTi05Sw0aCCPYBHfb-snvXfGoqGuv9krBic=" alt="Metal Wall Art" />
+        <h3>Metal Wall Art</h3>
+      </a>
+    </div>
+
+    <div class="category">
+      <a href="product.html">
+        <img src="https://media.istockphoto.com/id/1933752815/photo/modern-interior-of-living-room-with-leather-armchair-on-wood-flooring-and-dark-blue-wall.jpg?s=612x612&w=0&k=20&c=KqVE2Sh7Mjx_EBQC3bN1X3YPyCtcMCttKKB0aKnFN3E=" alt="Wall Papers" />
+        <h3>Wall Papers</h3>
+      </a>
+    </div>
+
+    <div class="category">
+      <a href="product.html">
+        <img src="https://media.istockphoto.com/id/1485997924/photo/mockup-poster-frame-on-the-wall-of-living-room-luxurious-apartment-background-with.jpg?s=612x612&w=0&k=20&c=SYjqvLGqPOdrfUdh0OLX9JUaifLBob1aK1ge8_EVRQY=" alt="Photo Frame Art" />
+        <h3>Photo Frame Art</h3>
+      </a>
+    </div>
+
+    <div class="category">
+      <a href="product.html">
+        <img src="https://media.istockphoto.com/id/1284043828/photo/toilet-mirror-stands-on-a-wooden-floor-with-light-bulbs-for-lighting.jpg?s=612x612&w=0&k=20&c=O-Bgko7b1e3PxUH8J59Ns45TRRQvixYviyRVq_0WlKk=" alt="Mirror Art" />
+        <h3>Mirror Art</h3>
+      </a>
+    </div>
+
+    <div class="category">
+      <a href="product.html">
+        <img src="https://media.istockphoto.com/id/1446452511/photo/minimalist-interior-design-on-arch-wall-background-wall-mockup-concept-3d-render.jpg?s=612x612&w=0&k=20&c=XfeG2L0yWEYxpK4_B0lWUXg-0rO-ShkZQ0prByThEv8=" alt="Wall Shelves" />
+        <h3>Wall Shelves</h3>
+      </a>
+    </div>
+
+    <div class="category">
+      <a href="product.html">
+        <img src="https://media.istockphoto.com/id/2191639148/photo/horns-on-the-wall.jpg?s=612x612&w=0&k=20&c=qPNwoc6Fm4cOH09BMcyxsSnTXqO0dHw1f3VVnPrdgxU=" alt="Wall Mounted Animals" />
+        <h3>Wall Mounted Animals</h3>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+ <!-- Replace your old "Find Us" section with this "Brands" section -->
+<section>
+  <h2 style="text-align:center; color:#2a3d40;">Our Brands</h2>
+  <p style="text-align:center; margin-bottom:40px;">
+    Explore trusted brands that bring style, quality, and creativity to Jensen Decor.
+  </p>
+
+  <div class="brand-grid">
+
+    <div class="brand-card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADgCAMAAADCMfHtAAABI1BMVEX+/v7Jycn+/v3+/f/7+/v//f/9/fv8/////P///fz6///+//n9/vv36tL//f39//3VnT79/fPx7dLVnzru0Jz6//rQoVT98dr///POqmjPoUr/+/Tn0qfQnUnYnT/x2qz12rXz4MTZwJTPnkHcun3bnj3+9urp2LLWnEP26sf59d7hw4rw7dn0473RoD/mvoDQmk7LoFn//Ofamkfw4Lfp2KfgyZbMoEPy+erJnkv87sPQolvYtYHp2Lzp4MHRt3fVsWf/7+zt1Z/++tfMnVfTrnXMr2rMqFfTojLcr2Tu0JTUqWjWmUzNrGDctH7ryaLf1qv23srRtpDEmU7gv3nilkjgmjbkyoLdwHLPq03v3qHcyqjVqnjOtX7NpT7//t/EpDkzOGPPAAAPJUlEQVR4nO2aCXfaSLaA1SrQUlXaEAJZQvIiJAQytANGhMQLQ2I7mHjS0+NOOvE4/f7/r3i3hJ046Z4+7Xkwx/WOPhuDTQH1uVT31ib8IPz/5gehNOSd0pB/SkP+KQ35pzTkn9KQf0pD/ikN+ac05J/SkH9KQ/4pDfmnNOSf0pB/SkP+KQ35pzTkn9KQf0pD/ikN+ac05J/SkH9KQ/4pDfmnNOSf0pB/SkP+KQ35pzTkn9KQf0pD/ikN+ac05J/SkH9KQ/4pDfmnNOSf0pB/SkP+KQ3/q1QqG3jTTRj+x/UEQ7TOihSs35AahmgYlML3CgMBSgXDj/v6U0lXFN0wMDaM1V9EWcZYkAWMlTXXZ92GehUZtFqt0gcQQiRmLKnqXSnDATfn+fP9/f3aHfsravuKvNYKrd1Q1IVenmXZ3vfc9HsutNIKhBItO7+6mAbfMAX2KJXWWqO1G2L5hZemqf2VQQRMptOXR8cJlNDhZp2cTj4PzNi04zhccV+6TRy61hqt21Ay5O5r8DMfMBhEAzO134be6a4lqyLt5c+iNIzj2AzT9Gu5MB3YUdtF4lprtPY2NOReXv+W+Xxer2czL47TZ2OC0d+yIIyDxuLHy/p8PN5e8QlKtWah+eQNAcm1VJV8jzU8BDF7emgNj4I0XcxrQ5dYxHGMAtkhDnFzHgx1ARuQ1WSI/iyiILkIjRJSfJL0TyP74jCfjILZC9d1ZIi8is4KFSjIaA3ip2+oGlT7Hc1ElbGi+K/aqXkxTdPZC4JlAUHLfoP7LgrblvC0DWVDbr4+ODj4Lgksjzo9C9rx1dJMQ3OrayHdqrVuz87Oth5wfjEAQ/lpGwpIbgb3sfFrEjDtaLHjYsmqB2kc9S3H17KLgR2zp0L4KopDqTfm0ZM31MEwNQemCTkRbiC5ko3jaZ5g2g/MdDF0LO02MGN4qkiWURpBCmW3FCINftqGSJWbnuld3uWA7TGkg52dnXq7EdqNY4n0Uztd9HCzPZl4y2y+zZ78AnvBrmRwYGg3NIMSS4Afq2Ep5Ir+Mo63mqRl2mF06Lei+GPeHBJiFMFmlU9IMUyXdX2tNVp/LJWbUzPQEJKc5xaFKcMqXWCrP7WjDrm1ofPlzXP77ekQO1WYbOjMSGSwcrJBquudQa29DSUDrtKGJir7p1dnQ/nr3922bWa/LaAJR3/f8ULzheQ4a/3of8Pa2/DOECHNM1/27icTEmSHd2bY7jZsiCazeTQKEsXYxJT+d2zKsIq7adzo3bcSERR9JwrP+swwvriM0oavSOue7P4hm7pKdVybmneG0MUIjMnmdrwsDMNZPUq9BKnKXefbKJtqQ13uwl2PBQ1Rkgy/gp/PTJNdpdEo/DCepAcnpGJRSV7zjP73bKwN7wwlSWJDa4qtbiOO5sOlHYXRdvMqtI96GCnK+leevmfDbSizFGcYInF3z6Jw2fQhoJqe5ueBfbCXqA8WLJgqF6uJSF0ZSlgLbK+fNBma9tNtww4nY0nPYQC3SPCrLfP95LT1D03bT1Y0k4qE/f39hK65b24i4xf5EHe92AxePwMajX9OoziMsiESIGXEWz4m3aVpm4H95vNn+B4MBvbBz4lPWsE/91z0tDP+vWHVeTFJw/jLclQczT4lyLEyOwyfnRBEmtfTdDRKzZjx/pdf3p81dWNs29fDNffNzYy8G5ridK8aL72JB9+NxmJ2Pa75GFsdiKVheq4RbCXdVv3DhyzLrn9lzPJEoS0It67y1Mel0A/tAw2J1v6DOf5waGGEh4dXI3MSvn97riFHEV3X931VVX3G0KUKrYd22xWetmGRLcLX+4KqwlRBYrB5AzyiZL91FdmL7SyNw2edRFUdR9dBsCgkEqoLGGYeT3+dhhmmr7vEYbsSBbKiVLHj7rfOpmn68dDq5VFse0cnPQfL+BtInYO1tqINo8Z8PO485Gbv7Flg28Gy7xJjOP84gdn94uim0znc/cJJ57jNg6GOm4EZRZFpmvcL3yl7xBZkvOsuwVRRhy/O0/jBuv/XZe/IvCVf9m/Ww9qvUsPpBmFawFaiVo+g543eeu3+0EeKWkEiadaXkTl6X/ivFvaLzQvTZuulTztbCMjoPQuCQuu+/mlwsJhl290hRQrWFYNtKFrNT9nMY2uN36w8psGetd76rN9QEUi3+6J/CIzvOew2E18UsKBWsYGo5RABY8Pq1brfosGtSejT7ocFhiGwndH7JSbAuH9K/+5ekNmuBcwT2d7F/aLOWtncSQXWnRCCuv95txIfsJF6bPgshsEakCX0TX7In7MRQ4gk0t0pBbjuRLj/E0P0hfVXhPFfOE+z+Wn8n/KkTgxthNLwIXq1ClMBVTeoWK0W4R7JmEAHIkRmKy5IB4iuI10Qq7qIEfRAIsLQG6nsvngPeKgjuapTwkqLkB0q8MZIIvcfUhVEiK+rwqouStCThWpVgPfH0KXFu+5NyV8+sPEIQ12Qi7eVEIgZDgseFUJE9mkyqlJ4jsUVpLpDX63CrMEgMF1Q/CTxqQC/MocidejUSnxVh6K67rOZlbpKLStk4ghsoxwKQ66kiqIUWzuowl6PEMiy/zQSyB9X8v9kKMnWTzmQ5a3jRC2qRE9aNzetVivPOxb8V2Wrd/zzv7bOz2/zEwNDy7ra8c9nW+enh4lTGEqS32wdnS1ZCU1EarK3By9/d7PbvM/02Dpu3WhF7BV1WcvzvXfvblo3HT+5eXfzbi9fcfM3tIk2lFBzuhpQm4OLPXb4R3CyQbELGpu3LuQ95R9nHtsbDdOwnSBfkTrPPg/sOLYPjjS5WMKnx1efPw/COA5TGGKT2hSKwlu+PRrefYisvUzj9rBYSUZqPQpGo19Gpnn9W9dj529g6MqmLfbxX59iPcIQqT0vjT5cXn5YeOZBliiWSLLI/DG/zC+z44qFhJOtyJuNX/T79bN8iHW80/C8y8Pu9sx8s7WPVRc5J8sg+nXc3e1vt/csmWpB+PGyvnhrTzsim1uKsrMzGKTP+kUv10krsheXjLGVzNn9ReBd1+uXl7WN9ENmGDZqPhn+Np6mjWPVKQznruVYriM7aNiOonbTotSxhomBndrSjPIE4lDz13RwqopE6J0GUfuVpSDJchNd0cHw2nKGdTs6ZScwpKo4PIq8OMqtO0MzzlzLdV3FMVS4a56lXs2ilv+I9bjHGU7jxj50fX+YmeZp4kgkS8O6pSqKKqkYnXhxo+s6jqGrMJipWJepPXtFsYPlbsP2NBHT8SR+2XWxQ1VdVaSK0o3Sto/JzsC8ZmNxqkja9OqTZy96d4ZpuCcrEHQdGLyropCcxYFGFMUR6SYijQBtGDd6ulRBqB/ZF/tYZ4Yt7DgwJ9IxzaH7uQginaIgbOjJMvXGRFF9Sv1Tc5SL2MrMMHMVBS4xjAXi4O4kzSzsv0vTnCUJA/k3k/y36zjogG7RhnYOoVuSHLCCQG1dxUGNBW0WUtdvaEg9z2w0EQFFcJ2eOIoDVW4fd37qaFQW3XYcjd1KZXXixxF6jdTbNSQBUYVmdtoWkHs2iubulzesIM1Lr39Lji/Sl134HVJe71+TXXWehtcYWUUbDrL9JGnez4rVj6OoJtBHTbEelfG/GBq9RTzddRSSmfHkf+zUO3IF1T2zo21yv7sChkHo7VJJRLRK53Z6rUrDZQglHhjueqm3ddYYXPRXCZAeHiwTpbkMBzWdiGA4MoOXL5evWw8N0eYMq0njzpD2Fra36yArC+NZ9mO73bIkdbj1xuvIYFgEQgf1otDTHNaGVVofpL9SOlzG6c7XIFgYRkEaT8ZWkUtkuAzqLvTyNMypwwzDOPAmEzP/7xgiBIZeT1F1RXp1kQaaQ5jhNsS4oQvJ0Lq2B7nD1uSrApu3J0E47VOdQgAheRheEyNpj6KWpEsUQpHDzn/vBqPrFx+iYC8RFcEQZa2Rtvf29paBeZ7IlPVDM6v1ms3nDwy16uNO2D7CsIr2G7FX0yEb0J+80QJiDgsdLUNBFVGvKPQyjk+HMMai1eLQur8wvZwiImPFOrfNT9Tw8xBCMEynVF3AApQ5iUYZbc5Mbyzr7L8CRtHAfjNIf/F2BVxki5wKX2f//seRB4aPmo89wlABw9B7pSpITm7NMHeh2cBwx1CqbBCt4t00bnRUrKhU1PUqonPPnDUFBzvkeGo3ugJRYWAy7RAoIem6pCiyxgydT96bi8RCiCbng4wdjDrMBvGRVRiGOXkwai0M9Y21ITNMpzW/YtWOpvGiiX3WhvGYqJLv+7qP/V9Nc9ZxCaVur+Y6qLYIgyxx5GF3aaaZX3ER9LPw6tDSBShxoiqYGRJn2E5H7ecwRekfvOyxYbbQ/RgvNWFlSEXpy1bxneGm2lDFvcD22kft2Ucz9vrwyZDxzXTx99vTs3Z7n1DS/PgmvbhtdVrZ1XmCdHJ4kXrtzvH8Io1nTVypVIxXi3hycTpujbOtU8j82ts4UzHRruxgrqJhFmUupCLiJNdm1CIKrodxRkR2FqAAuVvvvS4kn40ZNhvsaD2Mmr32rkvZhlEGA+s0itLQ1CAwON3riW2aMEKOThOkUHV3xs4nRpGXdS0EhhXSbAd3a8VHCaLdqd22sODng/hCc3pbjT4E6gqS9U4U3faQMY9i1oZfDIdboVeTlEetaz3CUERJ5xB6yXy73x0imW2did35fLzNTqMfJqpCsDw8bGXtdpYfvlIJgnHeq8O8/eOPl/2EIpZDdISH/fzDNSvRtHSxtz3uUsOQe9v1uUaeH+4mxdENgqzt7U6CJG18qQnqF0PB7dTnif7XxzOPNKS6AMND4kCSkOAH2/WD8Vd1dfbQICqiqoOrkDksi8BQ1YUhjwMN6Vo+USQDF+MSmRiIDH3XJTqWBUWB8blALZXKcK/oDsz1wdBw2U4bBCQFO64uSF8N4c+u/sizi//pOs2/7ezsWqys7u5+ZVuk31xXSPjyPPtZvKLyx6dNvltiZG6PPZGy9pWor1W/q0pF+qP10t8ZFn9cb1VWlGtt/FMa8k9pyD+lIf+UhvxTGvJPacg/pSH/lIb8UxryT2nIP6Uh/5SG/FMa8k9pyD+lIf+UhvxTGvJPacg/pSH/lIb8UxryT2nIP6Uh/5SG/FMa8k9pyD+lIf+UhvxTGvJPacg/pSH/lIb8UxryT2nIP6Uh/5SG/FMa8k9pyD+lIf/88L8AA948WwIQEwAAAABJRU5ErkJggg==" alt="DecoCraft" />
+      <h3>DecoCraft</h3>
+    </div>
+
+    <div class="brand-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaKvDxA-MoUxiYSdGcnIICWG6F_YvR3JdK3g&s" alt="WallStyle" />
+      <h3>Eleganza</h3>
+    </div>
+
+    <div class="brand-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl-nfxFY1Sg1ZOXeqqz7ATV0iCJdXcINJK8Q&s" alt="Elite Walls" />
+      <h3>Elite Walls</h3>
+    </div>
+
+    <div class="brand-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwaqItxkVHCfMcycmdkdm9XQXNyfs7BRlVjA&s" alt="DreamTexture" />
+      <h3>DreamTexture</h3>
+    </div>
+
+    <div class="brand-card">
+      <img src="data:image/jpeg;base64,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" alt="UrbanWalls" />
+      <h3>UrbanCraft</h3>
+    </div>
+
+    <div class="brand-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA26WaoHdilFL02sYITW4p6mDAPfErGVn8bA&s" alt="FrameArt" />
+      <h3>Gloster</h3>
+    </div>
+
+  </div>
+</section>
+ 
+  <!-- Footer -->
+  <footer class="mt-5">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5>About Jensen Decor</h5>
+          <p>
+            Your trusted interior design and decoration experts based in Karachi.
+            Bringing elegance and creativity to your spaces.
+          </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Follow Us</h5>
+          <div class="social-icons">
+            <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © 2025 Jensen Decor | Made by Aniqa, Sana, Hadi& Bilal| All Rights Reserved
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hero Image Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showNextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+
+    setInterval(showNextSlide, 4000); // Change every 4 seconds
+  </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Jensen Decor</title>
+  <link rel ="stylesheet" 
+   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f8f6f3;
+      color: #008b8b;
+    }
+
+    /* Header */
+    header {
+      background-color: #008b8b;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      letter-spacing: 1px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 40px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .contact-info {
+      background: linear-gradient(135deg, #008b8b, #4b3621);
+      color: white;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-info h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .contact-info a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      padding: 40px;
+    }
+
+    .contact-form h3 {
+      color: #4b3621;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #008b8b;
+      outline: none;
+    }
+
+    .contact-form button {
+      background-color: #008b8b;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #006666;
+    }
+
+    /* Map Section */
+    .map-container {
+      max-width: 1200px;
+      margin: 60px auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+
+   /* Footer Styling */
+    footer {
+      background-color: #5a4636;
+      color: white;
+      padding: 40px 20px 10px;
+      margin-top: 60px;
+    }
+
+    footer h5 {
+      color: #f2c792;
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #ddd;
+      font-size: 0.95em;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #f2c792;
+    }
+
+    .social-icons a {
+      color: white;
+      margin-right: 12px;
+      font-size: 1.4em;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f2c792;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #77624f;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 0.9em;
+    }
+
+    @media (min-width: 768px) {
+      .row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .col-md-4 {
+        flex: 1;
+        margin: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us</h1>
+  </header>
+
+  <section class="contact-section">
+    <!-- Left Info -->
+    <div class="contact-info">
+      <h2>Jensen Decor Pvt. Ltd.</h2>
+      <p>We’d love to hear from you! Whether you have a question, feedback, or a project idea — we’re here to help you bring your dream decor to life.</p>
+      <p><strong>📍 Address:</strong> Karachi, Pakistan</p>
+      <p><strong>📞 Phone:</strong> 0321-9209951 |0335-2931051</p>
+      <p><strong>📧 Email:</strong> <a href="mailto:info@jensen.com">info@jensen.com</a></p>
+    </div>
+
+    <!-- Right Form -->
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Google Map -->
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps?q=Lahore&output=embed"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </div>
+
+   <!-- Footer -->
+  <footer class="mt-5">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5>About Jensen Decor</h5>
+          <p>
+            Your trusted interior design and decoration experts based in Karachi.
+            Bringing elegance and creativity to your spaces.
+          </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Follow Us</h5>
+          <div class="social-icons">
+            <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © 2025 Jensen Decor | Made by Aniqa, Sana, Hadi& Bilal| All Rights Reserved
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

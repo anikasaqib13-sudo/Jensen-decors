@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jensen Decors | Product Collection</title>
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+
+<style>
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: beige;
+      color: black;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0f4c81; 
+      color: white;
+      padding: 15px 30px;
+    }
+
+    .brand {
+      font-size: 1.8em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .top-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .top-nav a:hover {
+      color: #a67b5b; 
+    }
+        body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: beige; 
+  color: #000; 
+}
+
+header {
+  background: linear-gradient(to right, #0f52ba, #008080); 
+  color: white;
+  text-align: center;
+  padding: 50px 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+header h1 {
+  font-weight: 400;
+  margin-top: 10px;
+  font-size: 22px;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 60px 20px;
+  background-color: #f9f8f6;
+}
+.product-card {
+  background-color: #fff;
+  border-radius: 16px;
+  width: 320px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 6px solid #0f52ba; 
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 10px 25px rgba(15, 82, 186, 0.3);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 2px solid #008080; 
+}
+
+.product-card h2 {
+  font-size: 20px;
+  color: #8b4513; 
+  margin: 15px 0 10px;
+  text-transform: capitalize;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #000;
+  padding: 0 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.product-card button {
+  background-color: #008080; 
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: 0.3s ease;
+}
+
+.product-card button:hover {
+  background-color: #0f52ba;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.why-choose {
+  background-color: #fff;
+  color: #000;
+  text-align: center;
+  padding: 90px 20px;
+  border-top: 5px solid #8b4513; 
+}
+
+.why-choose h2 {
+  font-size: 34px;
+  margin-bottom: 50px;
+  font-weight: 600;
+  color: #0f52ba; 
+}
+
+.why-choose h2 span {
+  color: #008080; 
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.feature-box {
+  background-color: #fff;
+  width: 250px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 25px 20px;
+  transition: 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(15, 82, 186, 0.3);
+}
+
+.feature-box i {
+  background-color: #8b4513; 
+  color: #fff;
+  font-size: 22px;
+  border-radius: 50%;
+  padding: 14px;
+  margin-bottom: 15px;
+}
+
+.feature-box h3 {
+  font-size: 18px;
+  color: #0f52ba; 
+  margin-bottom: 10px;
+}
+
+.feature-box p {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+}
+.why-choose {
+  background-color: #fff;
+  color: #22556a;
+  text-align: center;
+  padding: 90px 20px;
+  border-top: 5px solid #af6b6b;
+}
+
+.why-choose h2 {
+  font-size: 34px;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+
+.why-choose h2 span {
+  color: #af6b6b; 
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+}
+
+.feature-box {
+  background-color: #fff;
+  width: 250px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 25px 20px;
+  transition: 0.3s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(175,107,107,0.3);
+}
+
+.feature-box i {
+  background-color: #f0844c;
+  color: #fff;
+  font-size: 22px;
+  border-radius: 50%;
+  padding: 14px;
+  margin-bottom: 15px;
+}
+
+.feature-box h3 {
+  font-size: 18px;
+  color: #22556a;
+  margin-bottom: 10px;
+}
+
+.feature-box p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}
+/* Footer Styling */
+    footer {
+      background-color: #5a4636;
+      color: white;
+      padding: 40px 20px 10px;
+      margin-top: 60px;
+    }
+
+    footer h5 {
+      color: #f2c792;
+      margin-bottom: 15px;
+    }
+
+    footer p,
+    footer a {
+      color: #ddd;
+      font-size: 0.95em;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #f2c792;
+    }
+
+    .social-icons a {
+      color: white;
+      margin-right: 12px;
+      font-size: 1.4em;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f2c792;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #77624f;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 0.9em;
+    }
+
+    @media (min-width: 768px) {
+      .row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .col-md-4 {
+        flex: 1;
+        margin: 0 15px;
+      }
+    }
+    </style>
+</head>
+<body>
+   <div class="top-nav">
+    <div class="brand">jenson decor</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+       <li><a href="product.html">Product</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="">Login / Sign Up</a></li>
+    </ul>
+  </div>
+
+    <header>
+        <div class="logo">Jensen Decors</div>
+        <h1>Explore Our Exclusive Wall Décor Collection</h1>
+    </header>
+    <section class="products">
+        <div class="product-card"> <img
+                src="https://img.fantaskycdn.com/dea3ca2eff9e6ea22c632ef07f55cda5_1024x.jpeg"
+                alt="Metal Wall Art" width="30px" padding="20px">
+            <h2>Metal Wall Art</h2>
+            <p>Elegant handcrafted metal pieces to elevate your walls with a luxurious touch.</p> <button>View
+                More</button>
+        </div>
+        <div class="product-card"> <img
+                src="https://plus.unsplash.com/premium_photo-1683133752824-b9fd877805f3?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8aG9tZSUyMHdhbGxwYXBlcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500"
+                alt="Wallpapers" width="30px" padding="20px">
+            <h2>Wallpapers</h2>
+            <p>Trendy textures and prints that bring sophistication and charm to your rooms.</p> <button>View
+                More</button>
+        </div>
+        <div class="product-card"> <img
+                src="https://img.fantaskycdn.com/140f04025e95724eab6a3c6d9637cce0_1024x.jpeg"
+                alt="Photo Frame Art" width="200px" padding="150px" padding-left="4">
+            <h2>Photo Frame Art</h2>
+            <p>Beautiful frames to capture your favorite memories with style and grace.</p> <button>View More</button>
+        </div>
+        <div class="product-card"> <img
+                src="https://i.pinimg.com/736x/9f/f1/4e/9ff14e299a333952c3a6193f188593b4.jpg"
+                alt="Mirror Art" width="30px" padding="20px">
+            <h2>Mirror Art</h2>
+            <p>Modern mirror designs that reflect elegance and make your space feel alive.</p> <button>View
+                More</button>
+        </div>
+        <div class="product-card"> <img
+                src="https://i.pinimg.com/1200x/52/1d/17/521d175c8853a05dc296f88dcd4553c7.jpg"
+                alt="wall shelves" width="30px" padding="20px">
+                <h2>wall shelves</h2>
+            <p>Functional yet artistic shelves designed to display your décor beautifully.</p> <button>View
+                More</button>
+        </div>
+        <div class="product-card"> <img
+                src="https://i.pinimg.com/736x/f4/64/26/f4642640aa9ce928e363c445921f7a5a.jpg"
+                  alt="wall mounted animals" width="30px" padding="20px">
+            <h2>Wall Mounted Animals</h2>
+            <p>Unique and creative animal décor to give your space a natural, bold look.</p> <button>View More</button>
+        </div>
+    </section>
+    <section class="why-choose">
+  <h2>Why Choose Our <span>Collections</span></h2>
+  
+  <div class="features">
+    <div class="feature-box">
+      <i class="fa-solid fa-award"></i>
+      <h3>Premium Quality</h3>
+      <p>Every product crafted with care, ensuring the best materials and durability.</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-truck"></i>
+      <h3>Free Shipping</h3>
+      <p>We offer free nationwide delivery on all standard-size wall pieces.</p>
+    </div>
+
+    <div class="feature-box">
+      <i class="fa-solid fa-headset"></i>
+      <h3>Expert Support</h3>
+      <p>Our team is always available to guide you with product selection and installation.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="mt-5">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <h5>About Jensen Decor</h5>
+          <p>
+            Your trusted interior design and decoration experts based in Karachi.
+            Bringing elegance and creativity to your spaces.
+          </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h5>Follow Us</h5>
+          <div class="social-icons">
+            <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © 2025 Jensen Decor | Made by Aniqa, Sana, Hadi& Bilal| All Rights Reserved
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html
